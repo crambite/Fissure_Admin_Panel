@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fissure Admin Panel</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <script type="module" src="./Pet.js" defer></script>
+    <script type="module" src="./Bond.js" defer></script>
+    <script type="module" src="./Rift.js" defer></script>
+</head>
+<body>
+    <h1> Fissure Admin Panel </h1>
+
+    <section class="Config" id="Pet">
+        <h2>Pet Configuration</h2>
+
+        <div>
+            <label for="maxLevel">Maximum pet level</label>
+            <input type="number" id="maxLevel" name="maxLevel" value="40" min="1" required>
+        </div>
+
+        <div>
+            <label for="baseExpRequired">Base EXP requirement</label>
+            <input type="number" id="baseExpRequired" name="baseExpRequired" value="200" min="1" required>
+        </div>
+
+        <div>
+            <label for="expIncreasePerLevel">EXP increase per level</label>
+            <input type="number" id="expIncreasePerLevel" name="expIncreasePerLevel" value="20" min="0" required>
+        </div>
+
+        <div>
+            <label for="maxExpMultiplierPercentage">Maximum EXP multiplier (%)</label>
+            <input type="number" id="maxExpMultiplierPercentage" name="maxExpMultiplierPercentage" value="200" min="100" required>
+        </div>
+
+        <button type="button" id="confirmPetSettings">Confirm Pet Settings</button>
+    </section>
+
+    <section class="Config" id="Bond">
+        <h2>Bond Configuration</h2>
+
+        <div>
+            <label for="playBondIncrease">Play bond gain</label>
+            <input type="number" id="playBondIncrease" name="playBondIncrease" value="5" min="0" required>
+        </div>
+
+        <div>
+            <label for="feedBondIncrease">Feed bond gain</label>
+            <input type="number" id="feedBondIncrease" name="feedBondIncrease" value="2" min="0" required>
+        </div>
+
+        <div>
+            <label for="foodToIncreaseBond">Food required</label>
+            <input type="number" id="foodToIncreaseBond" name="foodToIncreaseBond" value="3" min="1" required>
+        </div>
+
+        <button type="button" id="confirmBondSettings">Confirm Bond Settings</button>
+    </section>
+
+    <section class="Config" id="Rift">
+        <h2>Rift Configuration</h2>
+
+        <div>
+            <label for="expDropped">Rift EXP reward</label>
+            <input type="number" id="expDropped" name="expDropped" value="100" min="0" required>
+        </div>
+
+        <div>
+            <label for="verityChance">Verity drop chance (1 in X)</label>
+            <input type="number" id="verityChance" name="verityChance" value="10" min="1" required>
+        </div>
+
+        <div>
+            <label for="gengarChance">Gengar drop chance (1 in X)</label>
+            <input type="number" id="gengarChance" name="gengarChance" value="10" min="1" required>
+        </div>
+
+        <div>
+            <label for="riftCooldown">Rift cooldown (seconds)</label>
+            <input type="number" id="riftCooldown" name="riftCooldown" value="10" min="0.1" step="0.1" required>
+        </div>
+
+        <button type="button" id="confirmRiftSettings">Confirm Rift Settings</button>
+    </section>
+</body>
