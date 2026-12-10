@@ -1,0 +1,105 @@
+:root {
+    color-scheme: light;
+    --paper: #f1f5fa;
+    --ink: #192e49;
+    --action: #285a91;
+    --line: #d1deec;
+    font: 100%/1.5 "Segoe UI", sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+}
+* { box-sizing: border-box; }
+body {
+    width: min(92%, 1320px);
+    margin: clamp(24px, 5vw, 80px) auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(18px, 2vw, 32px);
+}
+h1 {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: clamp(24px, 4vw, 54px);
+    border: 1px solid #183652;
+    border-radius: 12px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: #f5f9ff;
+    background: #203f62;
+    letter-spacing: -.045em;
+    font-size: clamp(1.85rem, 4vw, 3.6rem);
+    font-weight: 650;
+    line-height: 1.25;
+}
+h1::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 62%;
+    background: repeating-linear-gradient(116deg, transparent 0 23px, #ffffff12 23px 24px);
+    pointer-events: none;
+}
+.Config {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border: 2px solid #829bb7;
+    border-radius: 10px;
+    overflow: hidden;
+}
+h2 {
+    margin: 0;
+    padding: 18px clamp(15px, 1.8vw, 28px);
+    background: #dceafa;
+    border-bottom: 1px solid var(--line);
+    letter-spacing: -.03em;
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+.Config > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 5.2rem;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    margin-inline: clamp(15px, 1.8vw, 28px);
+    padding-block: 12px;
+    border-bottom: 1px solid var(--line);
+}
+label { color: #43546b; font-size: .95rem; }
+input {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid #8195ab;
+    border-radius: 4px;
+    background: white;
+    color: var(--ink);
+    padding: 6px 8px;
+    font: 600 1.1rem/1.3 "Segoe UI", sans-serif;
+    font-variant-numeric: tabular-nums;
+}
+button {
+    align-self: flex-start;
+    margin: auto clamp(15px, 1.8vw, 28px) 22px;
+    position: relative;
+    top: 0;
+    min-height: 44px;
+    max-width: calc(100% - 30px);
+    padding: 10px 16px;
+    border: 1px solid var(--action);
+    border-radius: 5px;
+    background: var(--action);
+    color: white;
+    font: 600 .94rem/1.35 "Segoe UI", sans-serif;
+    cursor: pointer;
+}
+.Config > div:last-of-type { margin-bottom: 22px; }
+button:hover { background: #204b7b; }
+button:active { background: #173859; }
+:is(input, button):focus-visible { outline: 3px solid #2458a4; outline-offset: 3px; }
+@media (max-width: 950px) {
+    body { grid-template-columns: minmax(0, 1fr); max-width: 690px; }
+    .Config > div { min-height: 64px; }
+}
