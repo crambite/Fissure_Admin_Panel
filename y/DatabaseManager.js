@@ -8,9 +8,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebas
 import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
 const SaveType = Object.freeze({
-    Pet: "Pet",
-    Bond: "Bond",
-    Rift: "Rift"
+    Pet: "pet",
+    Bond: "bond",
+    Rift: "rift"
 });
 
 
