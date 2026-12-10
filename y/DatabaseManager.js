@@ -41,7 +41,7 @@ function SaveToDataBase(saveType, data)
     if (!Object.values(SaveType).includes(saveType))
         throw new Error("Unknown configuration section");
 
-    return update(ref(database, `Config/${saveType}`), data);
+    return update(ref(database, `config/${saveType}`), data);
 }
 
 /**
@@ -55,7 +55,7 @@ function LoadFromDatabase(saveType)
     if (!Object.values(SaveType).includes(saveType))
         throw new Error("Unknown configuration section");
 
-    return get(ref(database, `Config/${saveType}`)).then(snapshot => snapshot.val());
+    return get(ref(database, `config/${saveType}`)).then(snapshot => snapshot.val());
 }
 
 export {SaveType, SaveToDataBase, LoadFromDatabase};
